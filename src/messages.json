@@ -630,5 +630,109 @@
     "Lisez le type de Dresseur en haut. Les anciens Outils peuvent être bleus. La couleur seule ne suffit pas.",
     "Trainertyp oben lesen. Alte Ausrüstung kann blau sein. Nie nur auf Farbe achten.",
     "Leia o tipo de Treinador no topo. Ferramentas antigas podem ser azuis. Não use só a cor."
+  ],
+  "hdraw": [
+    "One normal draw at the start. Extra draws from effects are separate.",
+    "משיכה רגילה אחת בהתחלה. משיכות מהשפעות בנפרד.",
+    "Un robo inicial. Robos por efectos aparte.",
+    "Une pioche initiale. Effets à part.",
+    "Einmal zu Beginn ziehen. Effekte separat.",
+    "Uma compra inicial. Efeitos à parte."
+  ],
+  "henergy": [
+    "Attach one Energy from hand per turn.",
+    "הצמידו אנרגיה אחת מהיד בתור.",
+    "Une una Energía de la mano por turno.",
+    "Une Énergie de la main par tour.",
+    "Eine Energie aus der Hand pro Zug.",
+    "Ligue uma Energia da mão por turno."
+  ],
+  "hretreat": [
+    "Pay the cost and switch with the Bench once per turn. Check conditions.",
+    "שלמו והחליפו עם הספסל פעם בתור. בדקו מצבים.",
+    "Paga y cambia con la Banca una vez por turno. Revisa condiciones.",
+    "Payez et échangez avec le Banc une fois par tour. Vérifiez les états.",
+    "Kosten zahlen und einmal pro Zug mit Bank tauschen. Zustände prüfen.",
+    "Pague e troque com o Banco uma vez por turno. Veja condições."
+  ],
+  "hitem": [
+    "Play an Item, follow its text and discard. More may be played.",
+    "שחקו חפץ, בצעו והשליכו. אפשר עוד.",
+    "Juega el Objeto, aplica y descarta. Puedes jugar más.",
+    "Jouez, appliquez et défaussez. Plusieurs possibles.",
+    "Ausspielen, anwenden, ablegen. Mehrere möglich.",
+    "Use, aplique e descarte. Pode usar mais."
+  ],
+  "hsupport": [
+    "One per turn. Skip on turn one if you start.",
+    "אחד בתור. לא בתור הראשון אם מתחילים.",
+    "Uno por turno salvo el primero si empiezas.",
+    "Un par tour sauf le premier si vous commencez.",
+    "Einer pro Zug, außer im ersten als Startspieler.",
+    "Um por turno, exceto no primeiro se começar."
+  ],
+  "htool": [
+    "Attach to a Pokémon, normally one per Pokémon.",
+    "הצמידו לפוקימון, לרוב אחד לכל פוקימון.",
+    "Une a un Pokémon, normalmente una por Pokémon.",
+    "Attachez à un Pokémon, en général un par Pokémon.",
+    "An ein Pokémon anlegen, meist eins pro Pokémon.",
+    "Ligue a um Pokémon, em geral uma por Pokémon."
+  ],
+  "hstadium": [
+    "One per turn. Replace a Stadium only with a different name.",
+    "אחד בתור. החליפו רק בשם שונה.",
+    "Uno por turno. Sustituye solo con nombre distinto.",
+    "Un par tour. Remplacez par un nom différent.",
+    "Eins pro Zug. Nur mit anderem Namen ersetzen.",
+    "Um por turno. Troque por nome diferente."
+  ],
+  "hbench": [
+    "Play a Basic into an open Bench spot. Usually five spots.",
+    "הניחו בסיסי במקום פנוי בספסל. לרוב חמישה מקומות.",
+    "Pon un Básico en un espacio libre. Normalmente cinco.",
+    "Posez une Base sur une place libre. Cinq en général.",
+    "Basis auf freien Bankplatz legen. Meist fünf Plätze.",
+    "Coloque um Básico em vaga livre. Geralmente cinco."
+  ],
+  "hevolve": [
+    "Match the evolution. No first turn or Pokémon just played or evolved this turn.",
+    "התאימו התפתחות. לא בתור הראשון או לפוקימון שהונח או התפתח בתור זה.",
+    "Comprueba la evolución. No en primer turno ni recién jugados o evolucionados este turno.",
+    "Vérifiez l’évolution. Pas au premier tour ni si posé ou évolué ce tour.",
+    "Entwicklung prüfen. Nicht im ersten Zug oder gerade gespielt oder entwickelt.",
+    "Confira a evolução. Não no primeiro turno nem se entrou ou evoluiu neste turno."
+  ],
+  "hability": [
+    "Use the Ability as printed. Check individual limits.",
+    "פעלו לפי היכולת ומגבלותיה.",
+    "Aplica la habilidad según sus límites.",
+    "Suivez le talent et ses limites.",
+    "Fähigkeit nach Text und Grenzen nutzen.",
+    "Use a habilidade conforme seus limites."
+  ],
+  "hattack": [
+    "Check cost and conditions. Record after attacking to end your turn. Not on the first turn if starting.",
+    "בדקו עלות ומצבים. רשמו אחרי תקיפה לסיום. לא בתור הראשון של המתחיל.",
+    "Comprueba coste y condiciones. Marca tras atacar para terminar. No al empezar la partida.",
+    "Vérifiez coût et états. Notez après attaque pour finir. Pas au premier tour si vous commencez.",
+    "Kosten und Zustände prüfen. Nach Angriff Zug beenden. Nicht im ersten Startzug.",
+    "Veja custo e condições. Marque após atacar para encerrar. Não no primeiro turno se começar."
+  ],
+  "hpass": [
+    "End your turn without attacking.",
+    "סיום התור בלי התקפה.",
+    "Termina sin atacar.",
+    "Terminez sans attaque.",
+    "Zug ohne Angriff beenden.",
+    "Encerre sem atacar."
+  ],
+  "storage": [
+    "Cannot save. Check storage or reload if another tab changed.",
+    "לא ניתן לשמור. בדקו אחסון או טענו מחדש אם לשונית אחרת השתנתה.",
+    "No se puede guardar. Revisa espacio o recarga si otra pestaña cambió.",
+    "Sauvegarde impossible. Vérifiez le stockage ou rechargez si un autre onglet a changé.",
+    "Speichern fehlgeschlagen. Speicher prüfen oder nach Tabwechsel neu laden.",
+    "Falha ao salvar. Confira espaço ou recarregue se outra aba mudou."
   ]
 }
