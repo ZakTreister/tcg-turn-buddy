@@ -1,3 +1,4 @@
+import {load,persist,awake} from './storage'
 import {createRoot} from 'react-dom/client'
 import {useState,useRef,useEffect,lazy,Suspense,type CSSProperties,type ReactNode} from 'react'
 import {Settings as Gear,Undo2,Dices,CircleHelp,Trophy,Shuffle,Layers,Shield,Users,Gift,RefreshCw,CheckCircle2,Circle,ArrowRight,ScanLine,Coins,Minus,Plus,X,Check,Lock,TriangleAlert,Zap,LogOut,FlaskConical,UserRound,Wrench,Landmark,ChevronsUp,Sparkles,Swords,FastForward,Skull,Flame,Moon,Activity,Clock,Flag} from 'lucide-react'
@@ -22,8 +23,17 @@ useEffect(()=>{const el=ref.current!;el.showModal();return ()=>el.close()},[])
 return <dialog ref={ref} aria-labelledby="sheet" onCancel={close}><div className="stack"><section><h2 id="sheet">{title}</h2><button className="plain" aria-label={translate(document.documentElement.lang as ReturnType<typeof defaults>['lang'])('close')} onClick={close}><X/></button></section>{children}</div></dialog>
 }
 function App(){
-const [p,set]=useState(defaults)
-const [g,save]=useState(()=>fresh(crypto.randomUUID(),Date.now()))
+const [initial]=useState(load)
+const [p,set]=useState(initial.settings)
+const [g,save]=useState(initial.game)
+const raw=useRef(initial.raw)
+const [failure,fail]=useState(initial.failed)
+useEffect(()=>{
+try{raw.current=persist(g,p,raw.current)}catch{fail(true)}
+},[g,p])
+useEffect(()=>{function other(e:StorageEvent){if(!e.key||e.key==='turn-buddy')fail(true)}
+window.addEventListener('storage',other);return ()=>window.removeEventListener('storage',other)},[])
+useEffect(()=>awake(p.wake&&g.now.phase!=='finished'),[p.wake,g.now.phase])
 const [panel,open]=useState<Key|null>(null)
 const [result,roll]=useState('')
 const [action,inspect]=useState<Move>('draw')
@@ -64,7 +74,7 @@ const reset=<button onClick={()=>open('newGame')}><RefreshCw/>{t('newGame')}</bu
 const check=wait&&s.boundary!=='waiting'
 const confirm=(fn:()=>void,label:Key='confirm')=><button className="primary" onClick={()=>{close();fn()}}>{t(label)}</button>
 return <main className={(p.theme==='light'||p.theme==='system'&&system?'light ':'')+(wait?'wait':'')}>
-<header><img className="logo" src="/mark.svg" alt=""/><strong dir="ltr"><b>TCG</b> Turn<br/>Buddy</strong>
+{failure&&<p role="alert">{t("storage")}</p>}<header><img className="logo" src="/mark.svg" alt=""/><strong dir="ltr"><b>TCG</b> Turn<br/>Buddy</strong>
 {!setup&&<button aria-label={t('prize')+' '+s.prize} onClick={()=>open('prize')}><Trophy color="var(--hi)"/>{s.prize}</button>}
 {!finished&&toggle('undo',Undo2,()=>wait&&g.prior?open('rollback'):send({type:'undo'}))}
 {toggle('tools',Dices,()=>{roll('');open('tools')})}{toggle('help',CircleHelp)}{toggle('settings',Gear)}</header>
