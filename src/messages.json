@@ -1,0 +1,634 @@
+{
+  "setup": [
+    "Game setup",
+    "הכנת המשחק",
+    "Preparación",
+    "Préparation",
+    "Vorbereitung",
+    "Preparação"
+  ],
+  "shuffle": [
+    "Shuffle your deck",
+    "ערבוב החפיסה",
+    "Baraja tu mazo",
+    "Mélangez le deck",
+    "Deck mischen",
+    "Embaralhe o baralho"
+  ],
+  "first": [
+    "Who goes first?",
+    "מי מתחיל?",
+    "¿Quién empieza?",
+    "Qui commence ?",
+    "Wer beginnt?",
+    "Quem começa?"
+  ],
+  "me": [
+    "Me",
+    "אני",
+    "Yo",
+    "Moi",
+    "Ich",
+    "Eu"
+  ],
+  "them": [
+    "Opponent",
+    "היריב",
+    "Rival",
+    "Adversaire",
+    "Gegner",
+    "Oponente"
+  ],
+  "seven": [
+    "Draw 7 cards",
+    "משיכת 7 קלפים",
+    "Roba 7 cartas",
+    "Piochez 7 cartes",
+    "7 Karten ziehen",
+    "Compre 7 cartas"
+  ],
+  "mull": [
+    "No Basic? • Mulligan",
+    "אין בסיסי? • משיכה מחדש",
+    "¿Sin Básicos? • Mulligan",
+    "Aucun Pokémon de base ?",
+    "Kein Basis-Pokémon?",
+    "Sem Básico? • Mulligan"
+  ],
+  "active": [
+    "Place Active Basic",
+    "הנחת בסיסי פעיל",
+    "Coloca tu Básico Activo",
+    "Posez le Pokémon Actif de base",
+    "Aktives Basis-Pokémon",
+    "Coloque o Básico Ativo"
+  ],
+  "down": [
+    "Face down",
+    "עם הפנים מטה",
+    "Boca abajo",
+    "Face cachée",
+    "Verdeckt",
+    "Virado para baixo"
+  ],
+  "bench": [
+    "Bench Basic Pokémon",
+    "בסיסי לספסל",
+    "Básico a la Banca",
+    "Base sur le Banc",
+    "Basis auf die Bank",
+    "Básico no Banco"
+  ],
+  "optional": [
+    "Optional • Up to 5 face down",
+    "רשות • עד 5 הפוכים",
+    "Opcional • Hasta 5 boca abajo",
+    "Facultatif • Jusqu’à 5 face cachée",
+    "Optional • Bis 5 verdeckt",
+    "Opcional • Até 5 virados para baixo"
+  ],
+  "six": [
+    "Set 6 Prize cards",
+    "הנחת 6 קלפי פרס",
+    "Coloca 6 Premios",
+    "Placez 6 Récompenses",
+    "6 Preiskarten auslegen",
+    "Coloque 6 Prêmios"
+  ],
+  "resolve": [
+    "Resolve mulligans",
+    "סיום משיכות חוזרות",
+    "Resuelve los mulligans",
+    "Réglez les mulligans",
+    "Mulligans klären",
+    "Resolva os mulligans"
+  ],
+  "bonus": [
+    "Check extra draws",
+    "בדיקת משיכות נוספות",
+    "Revisa robos extra",
+    "Vérifiez les cartes bonus",
+    "Zusatzkarten prüfen",
+    "Confira compras extras"
+  ],
+  "start": [
+    "Reveal & start",
+    "חשיפה והתחלה",
+    "Revela y empieza",
+    "Révélez et jouez",
+    "Aufdecken und starten",
+    "Revele e comece"
+  ],
+  "turn": [
+    "My turn",
+    "התור שלי",
+    "Mi turno",
+    "Mon tour",
+    "Mein Zug",
+    "Meu turno"
+  ],
+  "wait": [
+    "Opponent’s turn",
+    "תור היריב",
+    "Turno rival",
+    "Tour adverse",
+    "Gegner am Zug",
+    "Turno do oponente"
+  ],
+  "draw": [
+    "Draw 1 card",
+    "משיכת קלף",
+    "Roba 1 carta",
+    "Piochez 1 carte",
+    "1 Karte ziehen",
+    "Compre 1 carta"
+  ],
+  "energy": [
+    "Attach Energy",
+    "הצמדת אנרגיה",
+    "Une Energía",
+    "Attachez une Énergie",
+    "Energie anlegen",
+    "Ligue Energia"
+  ],
+  "retreat": [
+    "Retreat",
+    "נסיגה",
+    "Retirada",
+    "Retraite",
+    "Rückzug",
+    "Recue"
+  ],
+  "item": [
+    "Item",
+    "חפץ",
+    "Objeto",
+    "Objet",
+    "Item",
+    "Item"
+  ],
+  "support": [
+    "Supporter",
+    "תומך",
+    "Partidario",
+    "Supporter",
+    "Unterstützer",
+    "Apoiador"
+  ],
+  "tool": [
+    "Pokémon Tool",
+    "כלי פוקימון",
+    "Herramienta",
+    "Outil Pokémon",
+    "Pokémon-Ausrüstung",
+    "Ferramenta"
+  ],
+  "stadium": [
+    "Stadium",
+    "אצטדיון",
+    "Estadio",
+    "Stade",
+    "Stadion",
+    "Estádio"
+  ],
+  "evolve": [
+    "Evolve",
+    "התפתחות",
+    "Evoluciona",
+    "Évolution",
+    "Entwickeln",
+    "Evolua"
+  ],
+  "ability": [
+    "Ability",
+    "יכולת",
+    "Habilidad",
+    "Talent",
+    "Fähigkeit",
+    "Habilidade"
+  ],
+  "attack": [
+    "Attack",
+    "התקפה",
+    "Ataca",
+    "Attaque",
+    "Angriff",
+    "Ataque"
+  ],
+  "pass": [
+    "Pass",
+    "סיום תור",
+    "Pasa",
+    "Passez",
+    "Passen",
+    "Passe"
+  ],
+  "scan": [
+    "Scan / translate",
+    "סריקה ותרגום",
+    "Escanea / traduce",
+    "Scanner / traduire",
+    "Scan / Übersetzung",
+    "Ler / traduzir"
+  ],
+  "settings": [
+    "Settings",
+    "הגדרות",
+    "Ajustes",
+    "Réglages",
+    "Einstellungen",
+    "Ajustes"
+  ],
+  "help": [
+    "How to play",
+    "איך משחקים",
+    "Cómo jugar",
+    "Comment jouer",
+    "Spielhilfe",
+    "Como jogar"
+  ],
+  "tools": [
+    "Tools",
+    "עזרים",
+    "Utilidades",
+    "Outils",
+    "Hilfsmittel",
+    "Utilitários"
+  ],
+  "undo": [
+    "Undo",
+    "ביטול",
+    "Deshacer",
+    "Annuler",
+    "Rückgängig",
+    "Desfazer"
+  ],
+  "prize": [
+    "Prizes left",
+    "פרסים שנותרו",
+    "Premios restantes",
+    "Récompenses restantes",
+    "Übrige Preise",
+    "Prêmios restantes"
+  ],
+  "close": [
+    "Close",
+    "סגירה",
+    "Cerrar",
+    "Fermer",
+    "Schließen",
+    "Fechar"
+  ],
+  "lang": [
+    "Language",
+    "שפה",
+    "Idioma",
+    "Langue",
+    "Sprache",
+    "Idioma"
+  ],
+  "target": [
+    "Translate cards to",
+    "תרגום קלפים ל־",
+    "Traducir cartas a",
+    "Traduction des cartes",
+    "Kartensprache",
+    "Traduzir cartas para"
+  ],
+  "mode": [
+    "Rules",
+    "חוקים",
+    "Reglas",
+    "Règles",
+    "Regeln",
+    "Regras"
+  ],
+  "strict": [
+    "Strict",
+    "קפדני",
+    "Estricto",
+    "Strict",
+    "Strikt",
+    "Rígido"
+  ],
+  "flex": [
+    "Flexible",
+    "גמיש",
+    "Flexible",
+    "Souple",
+    "Flexibel",
+    "Flexível"
+  ],
+  "theme": [
+    "Theme",
+    "עיצוב",
+    "Tema",
+    "Thème",
+    "Design",
+    "Tema"
+  ],
+  "light": [
+    "Light",
+    "בהיר",
+    "Claro",
+    "Clair",
+    "Hell",
+    "Claro"
+  ],
+  "dark": [
+    "Dark",
+    "כהה",
+    "Oscuro",
+    "Sombre",
+    "Dunkel",
+    "Escuro"
+  ],
+  "system": [
+    "System",
+    "מערכת",
+    "Sistema",
+    "Système",
+    "System",
+    "Sistema"
+  ],
+  "wake": [
+    "Keep awake",
+    "מסך פעיל",
+    "Mantener activo",
+    "Garder allumé",
+    "Wach halten",
+    "Manter ativo"
+  ],
+  "buzz": [
+    "Vibration",
+    "רטט",
+    "Vibración",
+    "Vibration",
+    "Vibration",
+    "Vibração"
+  ],
+  "newGame": [
+    "New game",
+    "משחק חדש",
+    "Nueva partida",
+    "Nouvelle partie",
+    "Neues Spiel",
+    "Novo jogo"
+  ],
+  "finish": [
+    "Finish game",
+    "סיום המשחק",
+    "Finalizar",
+    "Terminer",
+    "Spiel beenden",
+    "Encerrar"
+  ],
+  "finished": [
+    "Game finished",
+    "המשחק הסתיים",
+    "Partida finalizada",
+    "Partie terminée",
+    "Spiel beendet",
+    "Jogo encerrado"
+  ],
+  "resume": [
+    "Resume",
+    "המשך",
+    "Reanudar",
+    "Reprendre",
+    "Fortsetzen",
+    "Retomar"
+  ],
+  "confirm": [
+    "Confirm",
+    "אישור",
+    "Confirmar",
+    "Confirmer",
+    "Bestätigen",
+    "Confirmar"
+  ],
+  "coin": [
+    "Flip coin",
+    "הטלת מטבע",
+    "Lanza moneda",
+    "Pile ou face",
+    "Münzwurf",
+    "Lançar moeda"
+  ],
+  "heads": [
+    "Heads",
+    "עץ",
+    "Cara",
+    "Face",
+    "Kopf",
+    "Cara"
+  ],
+  "tails": [
+    "Tails",
+    "פלי",
+    "Cruz",
+    "Pile",
+    "Zahl",
+    "Coroa"
+  ],
+  "dice": [
+    "Roll die",
+    "הטלת קובייה",
+    "Tira el dado",
+    "Lancer le dé",
+    "Würfeln",
+    "Rolar dado"
+  ],
+  "need": [
+    "Complete required steps and choose who starts.",
+    "יש לסיים את שלבי החובה ולבחור מי מתחיל.",
+    "Completa los pasos y elige quién empieza.",
+    "Complétez les étapes et choisissez qui commence.",
+    "Pflichtschritte abschließen und Start wählen.",
+    "Complete as etapas e escolha quem começa."
+  ],
+  "redraw": [
+    "No Basic? Reveal your hand, shuffle it back, draw 7 again. Repeat until you have a Basic.",
+    "אין בסיסי? חשפו את היד, ערבבו חזרה ומשכו 7 עד שיש בסיסי.",
+    "Sin Básico, muestra tu mano, barájala y roba 7 hasta tener uno.",
+    "Sans Pokémon de base, montrez la main, mélangez et repiochez 7 jusqu’à en avoir un.",
+    "Ohne Basis Hand zeigen, einmischen und 7 ziehen, bis eine Basis dabei ist.",
+    "Sem Básico, revele a mão, embaralhe e compre 7 até ter um."
+  ],
+  "extra": [
+    "After Prizes, optional extra cards for fewer mulligans (bench new Basics face down)",
+    "אחרי הפרסים, תוספת רשות למי שמשך מחדש פחות (בסיסיים לספסל הפוך)",
+    "Tras Premios, cartas opcionales para quien repitió menos (Básicos a la Banca boca abajo)",
+    "Après les Récompenses, bonus facultatif pour moins de mulligans (Bases au Banc face cachée)",
+    "Nach Preisen optionale Karten für weniger Mulligans (Basis verdeckt auf Bank)",
+    "Após Prêmios, extras opcionais para menos mulligans (Básicos no Banco virados para baixo)"
+  ],
+  "before": [
+    "Checkup • Before opponent starts",
+    "בדיקה לפני תור היריב",
+    "Chequeo antes del rival",
+    "Contrôle avant l’adversaire",
+    "Check vor Gegnerzug",
+    "Checape antes do oponente"
+  ],
+  "after": [
+    "Checkup • Before my turn",
+    "בדיקה לפני התור שלי",
+    "Chequeo antes de mi turno",
+    "Contrôle avant mon tour",
+    "Check vor meinem Zug",
+    "Checape antes do meu turno"
+  ],
+  "waiting": [
+    "Wait until they finish",
+    "המתנה לסיום תור היריב",
+    "Espera a que termine",
+    "Attendez la fin du tour",
+    "Zugende abwarten",
+    "Aguarde o fim do turno"
+  ],
+  "begin": [
+    "Start my turn",
+    "התחלת התור שלי",
+    "Iniciar mi turno",
+    "Commencer mon tour",
+    "Meinen Zug starten",
+    "Iniciar meu turno"
+  ],
+  "next": [
+    "Done / No effects",
+    "בוצע / אין השפעות",
+    "Listo / Sin efectos",
+    "Fait / Aucun effet",
+    "Fertig / Keine Effekte",
+    "Pronto / Sem efeitos"
+  ],
+  "both": [
+    "Both Active Pokémon, if applicable",
+    "שני הפעילים, לפי הצורך",
+    "Ambos Activos, si corresponde",
+    "Les deux Actifs si nécessaire",
+    "Beide Aktiven, falls nötig",
+    "Ambos Ativos, se aplicável"
+  ],
+  "poison": [
+    "Poison • 1 damage counter",
+    "רעל • סמן נזק אחד",
+    "Veneno • 1 contador de daño",
+    "Poison • 1 marqueur de dégâts",
+    "Gift • 1 Schadensmarke",
+    "Veneno • 1 contador de dano"
+  ],
+  "burn": [
+    "Burn • 2 counters, heads heals burn",
+    "כוויה • 2 סמנים, עץ מרפא כוויה",
+    "Quemadura • 2 contadores, cara cura",
+    "Brûlure • 2 marqueurs, face guérit",
+    "Brand • 2 Marken, Kopf heilt Brand",
+    "Queimadura • 2 contadores, cara cura"
+  ],
+  "sleep": [
+    "Sleep • Heads wakes up",
+    "שינה • עץ מעיר",
+    "Sueño • Cara despierta",
+    "Sommeil • Face réveille",
+    "Schlaf • Kopf weckt",
+    "Sono • Cara acorda"
+  ],
+  "para": [
+    "Paralysis • Clears after affected player’s turn",
+    "שיתוק • חולף אחרי תור הנפגע",
+    "Parálisis • Termina tras el turno del afectado",
+    "Paralysie • Fin après le tour du joueur touché",
+    "Paralyse • Endet nach Zug des Betroffenen",
+    "Paralisia • Acaba após turno do afetado"
+  ],
+  "ko": [
+    "Check card effects, then Knock Outs and Prizes.",
+    "בדקו השפעות קלפים ואז נוקאאוט ופרסים.",
+    "Revisa efectos, luego Fuera de Combate y Premios.",
+    "Vérifiez les effets puis les K.O. et Récompenses.",
+    "Karteneffekte, dann K.O. und Preise prüfen.",
+    "Confira efeitos, depois Nocautes e Prêmios."
+  ],
+  "required": [
+    "Draw first",
+    "קודם למשוך",
+    "Roba primero",
+    "Piochez avant",
+    "Erst ziehen",
+    "Compre antes"
+  ],
+  "opening": [
+    "First turn",
+    "תור ראשון",
+    "Primer turno",
+    "Premier tour",
+    "Erster Zug",
+    "Primeiro turno"
+  ],
+  "used": [
+    "Used • tap to undo",
+    "בוצע • לחיצה לביטול",
+    "Usado • toca para deshacer",
+    "Fait • toucher pour annuler",
+    "Genutzt • antippen zum Löschen",
+    "Usado • toque para desfazer"
+  ],
+  "dependent": [
+    "Undo later actions first.",
+    "בטלו קודם פעולות מאוחרות.",
+    "Deshaz primero las acciones posteriores.",
+    "Annulez d’abord les actions suivantes.",
+    "Erst spätere Aktionen rückgängig machen.",
+    "Desfaça ações posteriores primeiro."
+  ],
+  "override": [
+    "Card effect overrides rule",
+    "השפעת קלף עוקפת חוק",
+    "El efecto anula la regla",
+    "Effet de carte prioritaire",
+    "Karteneffekt hebt Regel auf",
+    "Efeito substitui regra"
+  ],
+  "warning": [
+    "Check card text. Exceptions are logged separately.",
+    "בדקו את הקלף. חריגות נרשמות בנפרד.",
+    "Verifica la carta. Excepciones aparte.",
+    "Vérifiez la carte. Exceptions séparées.",
+    "Kartentext prüfen. Ausnahmen separat.",
+    "Confira a carta. Exceções à parte."
+  ],
+  "rollback": [
+    "Restore previous turn and prizes?",
+    "לשחזר תור ופרסים קודמים?",
+    "¿Restaurar turno y premios?",
+    "Rétablir tour et récompenses ?",
+    "Zug und Preise wiederherstellen?",
+    "Restaurar turno e prêmios?"
+  ],
+  "privacy": [
+    "Unofficial learning aid. Games stay on this device. Check event device rules. No ads or tracking.",
+    "עזר לימודי לא רשמי. משחקים נשמרים במכשיר. בדקו כללי אירוע. אין פרסום או מעקב.",
+    "Ayuda no oficial. Partidas locales. Consulta las normas del evento. Sin anuncios ni rastreo.",
+    "Aide non officielle. Parties locales. Vérifiez le règlement de l’événement. Sans publicité ni suivi.",
+    "Inoffizielle Lernhilfe. Lokale Spiele. Geräteregeln prüfen. Keine Werbung oder Tracking.",
+    "Ajuda não oficial. Jogos locais. Confira regras do evento. Sem anúncios ou rastreamento."
+  ],
+  "intro": [
+    "Track physical Pokémon TCG turns. Tap after playing. Draw, take optional actions in any legal order, then attack or pass. Undo only corrects your log.",
+    "מעקב לתורות פוקימון פיזיים. לחצו אחרי פעולה. משכו, פעלו בכל סדר חוקי ואז תקפו או סיימו. ביטול מתקן רישום בלבד.",
+    "Registra turnos físicos de Pokémon TCG tras jugar. Roba, realiza acciones opcionales en orden legal y ataca o pasa. Deshacer solo corrige el registro.",
+    "Suivez vos tours physiques du JCC Pokémon après chaque action. Piochez, jouez dans un ordre permis puis attaquez ou passez. Annuler corrige le journal.",
+    "Physische Pokémon-Sammelkartenzüge nach dem Spielen markieren. Ziehen, freiwillige Aktionen in erlaubter Folge, dann Angriff oder passen. Korrekturen nur im Protokoll.",
+    "Registre turnos físicos de Pokémon TCG após jogar. Compre, faça ações opcionais em ordem legal e ataque ou passe. Desfazer só corrige registros."
+  ],
+  "legacy": [
+    "Read the Trainer subtype near the top. Older Tools may be blue. Designs vary, so use text, never color alone.",
+    "קראו את סוג המאמן למעלה. כלים ישנים לפעמים כחולים. העיצוב משתנה, אל תסתמכו רק על צבע.",
+    "Lee el tipo de Entrenador arriba. Herramientas antiguas pueden ser azules. No uses solo el color.",
+    "Lisez le type de Dresseur en haut. Les anciens Outils peuvent être bleus. La couleur seule ne suffit pas.",
+    "Trainertyp oben lesen. Alte Ausrüstung kann blau sein. Nie nur auf Farbe achten.",
+    "Leia o tipo de Treinador no topo. Ferramentas antigas podem ser azuis. Não use só a cor."
+  ]
+}
