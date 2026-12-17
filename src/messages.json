@@ -23,22 +23,8 @@
     "Wer beginnt?",
     "Quem começa?"
   ],
-  "me": [
-    "Me",
-    "אני",
-    "Yo",
-    "Moi",
-    "Ich",
-    "Eu"
-  ],
-  "them": [
-    "Opponent",
-    "היריב",
-    "Rival",
-    "Adversaire",
-    "Gegner",
-    "Oponente"
-  ],
+  "me": ["Me", "אני", "Yo", "Moi", "Ich", "Eu"],
+  "them": ["Opponent", "היריב", "Rival", "Adversaire", "Gegner", "Oponente"],
   "seven": [
     "Draw 7 cards",
     "משיכת 7 קלפים",
@@ -151,22 +137,8 @@
     "Energie anlegen",
     "Ligue Energia"
   ],
-  "retreat": [
-    "Retreat",
-    "נסיגה",
-    "Retirada",
-    "Retraite",
-    "Rückzug",
-    "Recue"
-  ],
-  "item": [
-    "Item",
-    "חפץ",
-    "Objeto",
-    "Objet",
-    "Item",
-    "Item"
-  ],
+  "retreat": ["Retreat", "נסיגה", "Retirada", "Retraite", "Rückzug", "Recue"],
+  "item": ["Item", "חפץ", "Objeto", "Objet", "Item", "Item"],
   "support": [
     "Supporter",
     "תומך",
@@ -183,14 +155,7 @@
     "Pokémon-Ausrüstung",
     "Ferramenta"
   ],
-  "stadium": [
-    "Stadium",
-    "אצטדיון",
-    "Estadio",
-    "Stade",
-    "Stadion",
-    "Estádio"
-  ],
+  "stadium": ["Stadium", "אצטדיון", "Estadio", "Stade", "Stadion", "Estádio"],
   "evolve": [
     "Evolve",
     "התפתחות",
@@ -207,22 +172,8 @@
     "Fähigkeit",
     "Habilidade"
   ],
-  "attack": [
-    "Attack",
-    "התקפה",
-    "Ataca",
-    "Attaque",
-    "Angriff",
-    "Ataque"
-  ],
-  "pass": [
-    "Pass",
-    "סיום תור",
-    "Pasa",
-    "Passez",
-    "Passen",
-    "Passe"
-  ],
+  "attack": ["Attack", "התקפה", "Ataca", "Attaque", "Angriff", "Ataque"],
+  "pass": ["Pass", "סיום תור", "Pasa", "Passez", "Passen", "Passe"],
   "scan": [
     "Scan / translate",
     "סריקה ותרגום",
@@ -255,14 +206,7 @@
     "Hilfsmittel",
     "Utilitários"
   ],
-  "undo": [
-    "Undo",
-    "ביטול",
-    "Deshacer",
-    "Annuler",
-    "Rückgängig",
-    "Desfazer"
-  ],
+  "undo": ["Undo", "ביטול", "Deshacer", "Annuler", "Rückgängig", "Desfazer"],
   "prize": [
     "Prizes left",
     "פרסים שנותרו",
@@ -271,22 +215,8 @@
     "Übrige Preise",
     "Prêmios restantes"
   ],
-  "close": [
-    "Close",
-    "סגירה",
-    "Cerrar",
-    "Fermer",
-    "Schließen",
-    "Fechar"
-  ],
-  "lang": [
-    "Language",
-    "שפה",
-    "Idioma",
-    "Langue",
-    "Sprache",
-    "Idioma"
-  ],
+  "close": ["Close", "סגירה", "Cerrar", "Fermer", "Schließen", "Fechar"],
+  "lang": ["Language", "שפה", "Idioma", "Langue", "Sprache", "Idioma"],
   "target": [
     "Translate cards to",
     "תרגום קלפים ל־",
@@ -295,62 +225,13 @@
     "Kartensprache",
     "Traduzir cartas para"
   ],
-  "mode": [
-    "Rules",
-    "חוקים",
-    "Reglas",
-    "Règles",
-    "Regeln",
-    "Regras"
-  ],
-  "strict": [
-    "Strict",
-    "קפדני",
-    "Estricto",
-    "Strict",
-    "Strikt",
-    "Rígido"
-  ],
-  "flex": [
-    "Flexible",
-    "גמיש",
-    "Flexible",
-    "Souple",
-    "Flexibel",
-    "Flexível"
-  ],
-  "theme": [
-    "Theme",
-    "עיצוב",
-    "Tema",
-    "Thème",
-    "Design",
-    "Tema"
-  ],
-  "light": [
-    "Light",
-    "בהיר",
-    "Claro",
-    "Clair",
-    "Hell",
-    "Claro"
-  ],
-  "dark": [
-    "Dark",
-    "כהה",
-    "Oscuro",
-    "Sombre",
-    "Dunkel",
-    "Escuro"
-  ],
-  "system": [
-    "System",
-    "מערכת",
-    "Sistema",
-    "Système",
-    "System",
-    "Sistema"
-  ],
+  "mode": ["Rules", "חוקים", "Reglas", "Règles", "Regeln", "Regras"],
+  "strict": ["Strict", "קפדני", "Estricto", "Strict", "Strikt", "Rígido"],
+  "flex": ["Flexible", "גמיש", "Flexible", "Souple", "Flexibel", "Flexível"],
+  "theme": ["Theme", "עיצוב", "Tema", "Thème", "Design", "Tema"],
+  "light": ["Light", "בהיר", "Claro", "Clair", "Hell", "Claro"],
+  "dark": ["Dark", "כהה", "Oscuro", "Sombre", "Dunkel", "Escuro"],
+  "system": ["System", "מערכת", "Sistema", "Système", "System", "Sistema"],
   "wake": [
     "Keep awake",
     "מסך פעיל",
@@ -415,22 +296,8 @@
     "Münzwurf",
     "Lançar moeda"
   ],
-  "heads": [
-    "Heads",
-    "עץ",
-    "Cara",
-    "Face",
-    "Kopf",
-    "Cara"
-  ],
-  "tails": [
-    "Tails",
-    "פלי",
-    "Cruz",
-    "Pile",
-    "Zahl",
-    "Coroa"
-  ],
+  "heads": ["Heads", "עץ", "Cara", "Face", "Kopf", "Cara"],
+  "tails": ["Tails", "פלי", "Cruz", "Pile", "Zahl", "Coroa"],
   "dice": [
     "Roll die",
     "הטלת קובייה",
@@ -775,14 +642,7 @@
     "Fotos bleiben lokal. Erkennung prüfen. Nur Suchfelder an Server und TCGdex. Kartentext ggf. an Übersetzer.",
     "Fotos locais. Confira OCR. Apenas campos enviados ao servidor e TCGdex. Texto pode ir ao tradutor."
   ],
-  "name": [
-    "Card name",
-    "שם הקלף",
-    "Nombre",
-    "Nom",
-    "Kartenname",
-    "Nome"
-  ],
+  "name": ["Card name", "שם הקלף", "Nombre", "Nom", "Kartenname", "Nome"],
   "set": [
     "Set ID",
     "קוד סט",
@@ -799,14 +659,7 @@
     "Nummer",
     "Número"
   ],
-  "search": [
-    "Search",
-    "חיפוש",
-    "Buscar",
-    "Rechercher",
-    "Suchen",
-    "Buscar"
-  ],
+  "search": ["Search", "חיפוש", "Buscar", "Rechercher", "Suchen", "Buscar"],
   "choose": [
     "Select exact printing",
     "בחרו הדפסה מדויקת",
@@ -863,12 +716,53 @@
     "Datenschutz",
     "Privacidade"
   ],
-  "loading": [
-    "Reading…",
-    "קורא…",
-    "Leyendo…",
-    "Lecture…",
-    "Lesen…",
-    "Lendo…"
+  "loading": ["Reading…", "קורא…", "Leyendo…", "Lecture…", "Lesen…", "Lendo…"],
+  "gesture": [
+    "Hold a tile for help or to log a card exception. Read the physical card before overriding.",
+    "לחיצה ארוכה לעזרה או חריגה. קראו את הקלף לפני שינוי חוק.",
+    "Mantén pulsado para ayuda o excepciones. Lee antes la carta.",
+    "Appui long pour aide ou exception. Lisez la carte avant de déroger.",
+    "Gedrückt halten für Hilfe oder Ausnahmen. Zuerst Karte lesen.",
+    "Segure para ajuda ou exceção. Leia a carta antes."
+  ],
+  "unavailable": [
+    "Card service unavailable. Check your connection and try again.",
+    "שירות הקלפים אינו זמין. בדקו חיבור ונסו שוב.",
+    "Servicio no disponible. Revisa la conexión y reintenta.",
+    "Service indisponible. Vérifiez la connexion et réessayez.",
+    "Kartendienst nicht erreichbar. Verbindung prüfen und erneut versuchen.",
+    "Serviço indisponível. Confira a conexão e tente de novo."
+  ],
+  "missingText": [
+    "No verified rules text",
+    "אין טקסט חוקים מאומת",
+    "Sin texto verificado",
+    "Aucun texte vérifié",
+    "Kein bestätigter Text",
+    "Sem texto verificado"
+  ],
+  "print": [
+    "Match the name, set and number with your physical card. Follow costs and timing exactly.",
+    "התאימו שם, סט ומספר לקלף. הקפידו על עלויות ותזמון.",
+    "Compara nombre, colección y número. Respeta los costes y el momento.",
+    "Comparez nom, série et numéro. Respectez coûts et moment.",
+    "Name, Set und Nummer abgleichen. Kosten und Zeitpunkt beachten.",
+    "Confira nome, coleção e número. Respeite custos e momento."
+  ],
+  "update": [
+    "Update ready. Close all tabs after play and reopen.",
+    "עדכון מוכן. סגרו את כל הלשוניות אחרי המשחק ופתחו שוב.",
+    "Actualización lista. Cierra las pestañas al terminar y vuelve a abrir.",
+    "Mise à jour prête. Fermez les onglets après la partie et rouvrez.",
+    "Update bereit. Nach dem Spiel alle Tabs schließen und neu öffnen.",
+    "Atualização pronta. Feche as abas após jogar e reabra."
+  ],
+  "searchHint": [
+    "Choose the printed language. Use a TCGdex set ID, which can differ from the printed code.",
+    "בחרו שפת קלף וקוד סט של TCGdex שעשוי להיות שונה מהמודפס.",
+    "Elige el idioma impreso y el ID de TCGdex, que puede variar del código impreso.",
+    "Choisissez la langue imprimée et l’identifiant TCGdex, parfois différent du code imprimé.",
+    "Kartensprache und TCGdex-Set-ID wählen. Diese kann vom Aufdruck abweichen.",
+    "Escolha o idioma impresso e o ID do TCGdex, que pode diferir do código impresso."
   ]
 }
