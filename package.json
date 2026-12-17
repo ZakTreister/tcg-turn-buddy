@@ -1,0 +1,50 @@
+{
+  "name": "tcg-turn-buddy",
+  "version": "1.0.0",
+  "description": "Pokémon TCG turn assistant and card translator for beginners.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run src",
+    "dev": "node server.js --dev",
+    "start": "node server.js",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src server.js",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZakTreister/tcg-turn-buddy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ZakTreister/tcg-turn-buddy/issues"
+  },
+  "homepage": "https://github.com/ZakTreister/tcg-turn-buddy#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^2.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

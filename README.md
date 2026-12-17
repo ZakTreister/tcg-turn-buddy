@@ -1,2 +1,2 @@
-# tcg-turn-buddy
-Pokémon TCG turn assistant and card translator for beginners.
+# TCG Turn Buddy
+Unofficial companion for physical Pokémon TCG learning. Node 24, npm ci, npm run dev (port 3000).
