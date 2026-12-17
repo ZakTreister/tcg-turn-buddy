@@ -734,5 +734,141 @@
     "Sauvegarde impossible. Vérifiez le stockage ou rechargez si un autre onglet a changé.",
     "Speichern fehlgeschlagen. Speicher prüfen oder nach Tabwechsel neu laden.",
     "Falha ao salvar. Confira espaço ou recarregue se outra aba mudou."
+  ],
+  "camera": [
+    "Use camera",
+    "הפעלת מצלמה",
+    "Usar cámara",
+    "Caméra",
+    "Kamera",
+    "Câmera"
+  ],
+  "capture": [
+    "Capture",
+    "צילום",
+    "Capturar",
+    "Capturer",
+    "Aufnehmen",
+    "Capturar"
+  ],
+  "photo": [
+    "Choose photo",
+    "בחירת תמונה",
+    "Elegir foto",
+    "Choisir une photo",
+    "Foto wählen",
+    "Escolher foto"
+  ],
+  "error": [
+    "Try again online or search manually. Allow camera on HTTPS and use a bright, sharp photo.",
+    "נסו שוב ברשת או חפשו ידנית. אפשרו מצלמה בחיבור מאובטח וצלמו באור ובחדות.",
+    "Reintenta en línea o busca a mano. Permite cámara en HTTPS y usa una foto clara y nítida.",
+    "Réessayez en ligne ou cherchez à la main. Autorisez la caméra en HTTPS et cadrez avec une bonne lumière.",
+    "Online erneut versuchen oder manuell suchen. Kamera über HTTPS erlauben und helles scharfes Foto nutzen.",
+    "Tente online ou busque manualmente. Permita câmera em HTTPS e use foto clara e nítida."
+  ],
+  "notice": [
+    "Photos stay here. Check OCR guesses. Search sends only fields below to our server and TCGdex. Card text may go to a translation service.",
+    "תמונות נשארות כאן. בדקו זיהוי. רק שדות חיפוש נשלחים לשרת ול־TCGdex. טקסט קלף עשוי להישלח לתרגום.",
+    "Fotos locales. Verifica OCR. Solo los campos van al servidor y TCGdex. El texto puede ir a un traductor.",
+    "Photos locales. Vérifiez la lecture. Seuls les champs vont au serveur et à TCGdex. Texte transmis au traducteur si besoin.",
+    "Fotos bleiben lokal. Erkennung prüfen. Nur Suchfelder an Server und TCGdex. Kartentext ggf. an Übersetzer.",
+    "Fotos locais. Confira OCR. Apenas campos enviados ao servidor e TCGdex. Texto pode ir ao tradutor."
+  ],
+  "name": [
+    "Card name",
+    "שם הקלף",
+    "Nombre",
+    "Nom",
+    "Kartenname",
+    "Nome"
+  ],
+  "set": [
+    "Set ID",
+    "קוד סט",
+    "ID de colección",
+    "ID extension",
+    "Set-ID",
+    "ID da coleção"
+  ],
+  "number": [
+    "Collector no.",
+    "מספר קלף",
+    "Número",
+    "Numéro",
+    "Nummer",
+    "Número"
+  ],
+  "search": [
+    "Search",
+    "חיפוש",
+    "Buscar",
+    "Rechercher",
+    "Suchen",
+    "Buscar"
+  ],
+  "choose": [
+    "Select exact printing",
+    "בחרו הדפסה מדויקת",
+    "Elige edición exacta",
+    "Choisissez l’édition exacte",
+    "Genauen Druck wählen",
+    "Escolha edição exata"
+  ],
+  "none": [
+    "No match. Check spelling or set ID.",
+    "אין התאמה. בדקו איות או קוד.",
+    "Sin resultados. Verifica datos.",
+    "Aucun résultat. Vérifiez les champs.",
+    "Kein Treffer. Eingaben prüfen.",
+    "Sem resultado. Confira dados."
+  ],
+  "machine": [
+    "Machine translation • Verify wording",
+    "תרגום מכונה • בדקו ניסוח",
+    "Traducción automática • Verifica",
+    "Traduction automatique • À vérifier",
+    "Maschinell übersetzt • Prüfen",
+    "Tradução automática • Confira"
+  ],
+  "missing": [
+    "Translation unavailable",
+    "אין תרגום",
+    "Traducción no disponible",
+    "Traduction indisponible",
+    "Übersetzung fehlt",
+    "Tradução indisponível"
+  ],
+  "meaning": [
+    "What this means",
+    "מה המשמעות",
+    "Qué significa",
+    "En clair",
+    "Bedeutung",
+    "O que significa"
+  ],
+  "play": [
+    "Start playing",
+    "התחלת משחק",
+    "Empezar",
+    "Jouer",
+    "Spielen",
+    "Jogar"
+  ],
+  "policy": [
+    "Privacy",
+    "פרטיות",
+    "Privacidad",
+    "Confidentialité",
+    "Datenschutz",
+    "Privacidade"
+  ],
+  "loading": [
+    "Reading…",
+    "קורא…",
+    "Leyendo…",
+    "Lecture…",
+    "Lesen…",
+    "Lendo…"
   ]
 }
