@@ -19,7 +19,7 @@ for (const locale of ["en", "he", "fr", "de", "es", "pt-BR"])
   for (const colorScheme of ["dark", "light"]) {
     test(locale + " " + colorScheme, async ({ browser }, info) => {
       const p = await browser.newPage({ locale, colorScheme });
-      await p.goto("/");
+      await p.goto("./");
       await expect(p.locator("html")).toHaveAttribute("lang", locale);
       await expect(p.locator("html")).toHaveAttribute(
         "dir",
@@ -74,7 +74,7 @@ for (const locale of ["en", "he", "fr", "de", "es", "pt-BR"])
     });
   }
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
 });
 test("mulligan, turn corrections and checkup offline", async ({
   page: p,
@@ -155,38 +155,31 @@ test("long press and exception then flexible", async ({ page: p }) => {
   await tap(p, "Confirm");
   await expect(p.locator(".notes")).toBeVisible();
 });
-test("camera unavailable and fixture search", async ({ page: p }) => {
+test("camera unavailable and local label search", async ({ page: p }) => {
   await setup(p);
   await move(p, "draw");
-  await tap(p, "Scan / translate");
+  await tap(p, "Scan / labels");
   await tap(p, "Use camera");
-  await expect(p.locator("[role=status]")).toContainText("Try again");
-  const card = {
-    name: "<script>Test</script>",
-    id: "abc-1",
-    localId: "1",
-    type: "Item",
-    category: "item",
-    original: "Text",
-    translation: null,
-  };
-  await p.route("**/api/cards", (route) =>
-    route.fulfill({ json: route.request().postDataJSON().id ? card : [card] }),
+  await expect(p.locator("[role=status]")).toContainText("Allow camera access on HTTPS");
+  await expect(p.locator("dialog")).toContainText(
+    "full translation are disabled",
   );
-  await p.getByLabel("Card name").fill("Test");
-  await tap(p, "Search");
-  await p.locator("dialog button").filter({ hasText: "abc-1" }).click();
-  await expect(p.locator(".badge")).toHaveCSS(
+  await p.getByLabel("Look up a Trainer label locally").fill("Objet");
+  await expect(p.locator("bdi.badge")).toHaveText("Item");
+  await expect(p.locator("bdi.badge")).toHaveCSS(
     "background-color",
     "rgb(21, 95, 156)",
   );
+  await p
+    .getByLabel("Look up a Trainer label locally")
+    .fill("<script>Test</script>");
   await expect(p.locator("dialog script")).toHaveCount(0);
   await tap(p, "Close");
   await expect(p.locator(".used")).toHaveCount(1);
 });
 test("synthetic OCR", async ({ page: p }) => {
   await setup(p);
-  await tap(p, "Scan / translate");
+  await tap(p, "Scan / labels");
   const data = await p.evaluate(() => {
     const c = document.createElement("canvas");
     c.width = 760;
@@ -248,11 +241,11 @@ test("navigation, storage recovery and offline search failure", async ({
   await p.reload();
   await setup(p);
   await move(p, "draw");
-  await tap(p, "Scan / translate");
-  await p.getByLabel("Card name").fill("Test");
+  await tap(p, "Scan / labels");
   await context.setOffline(true);
-  await tap(p, "Search");
-  await expect(p.getByRole("status")).toContainText("Card service unavailable");
+  await expect(p.locator("dialog")).toContainText(
+    "Online card lookup and full translation are disabled",
+  );
   await p.goBack();
   await expect(p.locator("dialog")).toHaveCount(0);
   await expect(p.locator(".used")).toHaveCount(1);
@@ -260,20 +253,22 @@ test("navigation, storage recovery and offline search failure", async ({
 test("public locale pages and manifest", async ({ request }) => {
   for (const l of ["en", "he", "es", "fr", "de", "pt-BR"])
     for (const path of ["/" + l, "/" + l + "/privacy"]) {
-      const response = await request.get(path);
+      const response = await request.get(path.slice(1) + "/");
       expect(response.ok()).toBeTruthy();
       const html = await response.text();
       expect(html).toContain('hreflang="x-default"');
       expect(html).toContain('rel="canonical"');
     }
-  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  const manifest = await (await request.get("manifest.webmanifest")).json();
+  expect(manifest.scope).toBe("/tcg-turn-buddy/");
+  expect(manifest.start_url).toBe(manifest.scope);
   expect(manifest.display).toBe("standalone");
   for (const icon of manifest.icons)
     expect((await request.get(icon.src)).ok()).toBeTruthy();
 });
 test("camera permission denied and disabled", async ({ page: p }) => {
   await setup(p);
-  await tap(p, "Scan / translate");
+  await tap(p, "Scan / labels");
   for (const deny of [true, false]) {
     await p.evaluate(
       (reject) =>
@@ -289,8 +284,8 @@ test("camera permission denied and disabled", async ({ page: p }) => {
       deny,
     );
     await tap(p, "Use camera");
-    await expect(p.getByRole("status")).toContainText("Try again");
-    await expect(p.getByLabel("Card name")).toBeEnabled();
+    await expect(p.getByRole("status")).toContainText("Allow camera access on HTTPS");
+    await expect(p.getByLabel("Look up a Trainer label locally")).toBeEnabled();
   }
 });
 test("multiple actions, language switch and independent settings", async ({
@@ -353,4 +348,74 @@ test("trainer category text contrast", async ({ page: p }) => {
   );
   expect(ratios).toHaveLength(4);
   expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
+});
+test("Pages smoke", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    locale: "en-US",
+  });
+  const issues = [];
+  page.on("pageerror", (e) => issues.push(e.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") issues.push(msg.text());
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400) issues.push(r.url());
+  });
+  page.on("request", (r) => {
+    if (
+      !r.url().startsWith(baseURL) ||
+      r.url().includes("/api/") ||
+      r.url().includes("/ocr/")
+    )
+      issues.push(r.url());
+  });
+  const response = await page.goto("./");
+  expect(response.status()).toBe(200);
+  await expect(page.locator("h1")).toHaveText("Game setup");
+  expect(
+    await page.evaluate(
+      async () => (await navigator.serviceWorker.ready).scope,
+    ),
+  ).toBe(baseURL);
+  expect(
+    await page.evaluate(() => document.querySelector("main").scrollHeight),
+  ).toBeLessThanOrEqual(568);
+  await setup(page);
+  await move(page, "draw");
+  await move(page, "item");
+  await tap(page, "Scan / labels");
+  await expect(page.locator("dialog")).toContainText(
+    "full translation are disabled",
+  );
+  await tap(page, "Close");
+  await tap(page, "Settings");
+  await page.locator("select").first().selectOption("he");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("[data-action=item]")).toContainText("1");
+  await move(page, "pass");
+  await expect(page.locator(".notes")).toBeVisible();
+  expect(issues).toEqual([]);
+  await page.close();
+});
+test("locale navigation and refresh", async ({ page }) => {
+  await page.goto("he/privacy/");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.locator("nav a").first().click();
+  await expect(page).toHaveURL(/tcg-turn-buddy\/en\/privacy\/$/);
+  await page.locator(".cta").click();
+  await expect(page.locator(".setup")).toBeVisible();
+});
+test("static OCR assets available on demand", async ({ request }) => {
+  for (const lang of ["eng", "heb", "spa", "fra", "deu", "por"]) {
+    const r = await request.head("ocr/" + lang + ".traineddata.gz");
+    expect(r.ok()).toBeTruthy();
+    expect(Number(r.headers()["content-length"])).toBeGreaterThan(100000);
+  }
+  const worker = await (await request.get("sw.js")).text();
+  expect(worker).not.toContain("ocr/");
+  expect(worker).not.toContain("traineddata");
 });

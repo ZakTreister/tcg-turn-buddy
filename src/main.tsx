@@ -372,7 +372,11 @@ function App() {
     >
       {failure && <p role="alert">{t("storage")}</p>}
       <header>
-        <img className="logo" src="/mark.svg" alt="" />
+        <img
+          className="logo"
+          src={import.meta.env.BASE_URL + "mark.svg"}
+          alt=""
+        />
         <strong dir="ltr">
           <b>TCG</b> Turn
           <br />
@@ -566,7 +570,7 @@ function App() {
               {update && <p>{t("update")}</p>}
               <Settings p={p} set={set} t={t} />
               <a
-                href={"/" + p.lang + "/privacy"}
+                href={import.meta.env.BASE_URL + p.lang + "/privacy/"}
                 target="_blank"
                 rel="noreferrer"
               >

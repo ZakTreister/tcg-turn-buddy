@@ -175,12 +175,12 @@
   "attack": ["Attack", "התקפה", "Ataca", "Attaque", "Angriff", "Ataque"],
   "pass": ["Pass", "סיום תור", "Pasa", "Passez", "Passen", "Passe"],
   "scan": [
-    "Scan / translate",
-    "סריקה ותרגום",
-    "Escanea / traduce",
-    "Scanner / traduire",
-    "Scan / Übersetzung",
-    "Ler / traduzir"
+    "Scan / labels",
+    "סריקה ותוויות",
+    "Escanear / tipos",
+    "Scanner / types",
+    "Scan / Typen",
+    "Ler / tipos"
   ],
   "settings": [
     "Settings",
@@ -218,12 +218,12 @@
   "close": ["Close", "סגירה", "Cerrar", "Fermer", "Schließen", "Fechar"],
   "lang": ["Language", "שפה", "Idioma", "Langue", "Sprache", "Idioma"],
   "target": [
-    "Translate cards to",
-    "תרגום קלפים ל־",
-    "Traducir cartas a",
-    "Traduction des cartes",
-    "Kartensprache",
-    "Traduzir cartas para"
+    "Translate Trainer labels to",
+    "תרגום סוגי מאמן ל־",
+    "Traducir tipos a",
+    "Traduire les types en",
+    "Trainertypen übersetzen in",
+    "Traduzir tipos para"
   ],
   "mode": ["Rules", "חוקים", "Reglas", "Règles", "Regeln", "Regras"],
   "strict": ["Strict", "קפדני", "Estricto", "Strict", "Strikt", "Rígido"],
@@ -627,20 +627,20 @@
     "Escolher foto"
   ],
   "error": [
-    "Try again online or search manually. Allow camera on HTTPS and use a bright, sharp photo.",
-    "נסו שוב ברשת או חפשו ידנית. אפשרו מצלמה בחיבור מאובטח וצלמו באור ובחדות.",
-    "Reintenta en línea o busca a mano. Permite cámara en HTTPS y usa una foto clara y nítida.",
-    "Réessayez en ligne ou cherchez à la main. Autorisez la caméra en HTTPS et cadrez avec une bonne lumière.",
-    "Online erneut versuchen oder manuell suchen. Kamera über HTTPS erlauben und helles scharfes Foto nutzen.",
-    "Tente online ou busque manualmente. Permita câmera em HTTPS e use foto clara e nítida."
+    "Try a sharp, bright photo. Allow camera access on HTTPS. Connect once to download OCR files.",
+    "נסו תמונה מוארת וחדה. אפשרו מצלמה בחיבור מאובטח והתחברו להורדת קבצים.",
+    "Usa una foto clara y nítida. Permite cámara en HTTPS y conecta para descargar OCR.",
+    "Photo nette et éclairée conseillée. Autorisez la caméra en HTTPS et connectez-vous pour télécharger les fichiers.",
+    "Helles, scharfes Foto verwenden. Kamera über HTTPS erlauben und OCR-Dateien online laden.",
+    "Use foto clara e nítida. Permita câmera em HTTPS e conecte para baixar OCR."
   ],
   "notice": [
-    "Photos stay here. Check OCR guesses. Search sends only fields below to our server and TCGdex. Card text may go to a translation service.",
-    "תמונות נשארות כאן. בדקו זיהוי. רק שדות חיפוש נשלחים לשרת ול־TCGdex. טקסט קלף עשוי להישלח לתרגום.",
-    "Fotos locales. Verifica OCR. Solo los campos van al servidor y TCGdex. El texto puede ir a un traductor.",
-    "Photos locales. Vérifiez la lecture. Seuls les champs vont au serveur et à TCGdex. Texte transmis au traducteur si besoin.",
-    "Fotos bleiben lokal. Erkennung prüfen. Nur Suchfelder an Server und TCGdex. Kartentext ggf. an Übersetzer.",
-    "Fotos locais. Confira OCR. Apenas campos enviados ao servidor e TCGdex. Texto pode ir ao tradutor."
+    "Photos and recognized text stay on this device. OCR may need a download. Check results against the card.",
+    "תמונות וטקסט מזוהה נשארים במכשיר. ייתכן שיידרש חיבור להורדה. בדקו מול הקלף.",
+    "Las fotos y el texto quedan en el dispositivo. El reconocimiento puede requerir una descarga. Revisa la carta.",
+    "Photos et texte restent sur cet appareil. Un téléchargement peut être nécessaire. Vérifiez la carte.",
+    "Fotos und Text bleiben auf dem Gerät. Texterkennung kann einen Download erfordern. Mit der Karte vergleichen.",
+    "Fotos e texto ficam neste dispositivo. A leitura pode exigir download. Confira a carta."
   ],
   "name": ["Card name", "שם הקלף", "Nombre", "Nom", "Kartenname", "Nome"],
   "set": [
@@ -726,12 +726,12 @@
     "Segure para ajuda ou exceção. Leia a carta antes."
   ],
   "unavailable": [
-    "Card service unavailable. Check your connection and try again.",
-    "שירות הקלפים אינו זמין. בדקו חיבור ונסו שוב.",
-    "Servicio no disponible. Revisa la conexión y reintenta.",
-    "Service indisponible. Vérifiez la connexion et réessayez.",
-    "Kartendienst nicht erreichbar. Verbindung prüfen und erneut versuchen.",
-    "Serviço indisponível. Confira a conexão e tente de novo."
+    "Online card lookup and full translation are disabled in this edition.",
+    "חיפוש קלפים מקוון ותרגום מלא אינם פעילים במהדורה זו.",
+    "La búsqueda en línea y la traducción completa están desactivadas en esta edición.",
+    "Recherche en ligne et traduction complète désactivées dans cette édition.",
+    "Online-Kartensuche und vollständige Übersetzung sind in dieser Ausgabe deaktiviert.",
+    "Busca online e tradução integral estão desativadas nesta edição."
   ],
   "missingText": [
     "No verified rules text",
@@ -758,11 +758,19 @@
     "Atualização pronta. Feche as abas após jogar e reabra."
   ],
   "searchHint": [
-    "Choose the printed language. Use a TCGdex set ID, which can differ from the printed code.",
-    "בחרו שפת קלף וקוד סט של TCGdex שעשוי להיות שונה מהמודפס.",
-    "Elige el idioma impreso y el ID de TCGdex, que puede variar del código impreso.",
-    "Choisissez la langue imprimée et l’identifiant TCGdex, parfois différent du code imprimé.",
-    "Kartensprache und TCGdex-Set-ID wählen. Diese kann vom Aufdruck abweichen.",
-    "Escolha o idioma impresso e o ID do TCGdex, que pode diferir do código impresso."
+    "Look up a Trainer label locally",
+    "חיפוש מקומי של סוג מאמן",
+    "Busca un tipo de Entrenador sin conexión",
+    "Rechercher un type de Dresseur hors ligne",
+    "Trainertyp lokal nachschlagen",
+    "Buscar tipo de Treinador localmente"
+  ],
+  "hosting": [
+    "GitHub Pages hosts this site and may log IP addresses. Clear site data to erase saved games and settings.",
+    "האתר מתארח ב־GitHub Pages שעשוי לתעד כתובות IP. ניקוי נתוני האתר מוחק משחקים והגדרות.",
+    "GitHub Pages puede registrar direcciones IP. Borra los datos del sitio para eliminar partidas y ajustes.",
+    "GitHub Pages peut enregistrer les adresses IP. Effacez les données du site pour supprimer parties et réglages.",
+    "GitHub Pages kann IP-Adressen protokollieren. Websitedaten löschen entfernt Spiele und Einstellungen.",
+    "GitHub Pages pode registrar endereços IP. Limpe os dados do site para remover jogos e ajustes."
   ]
 }

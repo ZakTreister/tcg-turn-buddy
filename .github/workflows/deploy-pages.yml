@@ -1,0 +1,80 @@
+name: Deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: echo "$GITHUB_SHA" > dist/revision.txt
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: pages
+      - run: echo "Published $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check deployed revision
+        run: |
+          for attempt in {1..18}; do
+            if [[ "$(curl -fsS --max-time 10 "https://zaktreister.github.io/tcg-turn-buddy/revision.txt?rev=$GITHUB_SHA")" == "$GITHUB_SHA" ]]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Exercise live site
+        run: npm run test:e2e -- --grep 'Pages smoke|public locale pages and manifest|mulligan, turn corrections|locale navigation and refresh|synthetic OCR' --retries 2
+        env:
+          PAGES_LIVE: '1'
+      - run: echo 'Verified https://zaktreister.github.io/tcg-turn-buddy/ in Chromium' >> "$GITHUB_STEP_SUMMARY"

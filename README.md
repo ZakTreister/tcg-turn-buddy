@@ -1,19 +1,23 @@
 # TCG Turn Buddy
 
-An unofficial, local-first companion for students playing the physical Pokémon Trading Card Game. Tap to log moves after playing them. The app cannot see the board or decide legality. No accounts, ads or opponent connection.
+**[Open TCG Turn Buddy on GitHub Pages](https://zaktreister.github.io/tcg-turn-buddy/)** · [Deployment status](https://github.com/ZakTreister/tcg-turn-buddy/actions/workflows/deploy-pages.yml)
 
-## Develop
+A free, unofficial companion for students playing the physical Pokémon Trading Card Game. Record physical moves, follow Checkup reminders and learn Trainer categories. The tool cannot see the board or decide legality. No account, ads, paid service or runtime server.
 
-Use Node.js 24 and npm. From the repository root run
+Play in English, Hebrew, Spanish, French, German or Brazilian Portuguese. The root opens or resumes play. [Read the guide](https://zaktreister.github.io/tcg-turn-buddy/en/) or [review privacy](https://zaktreister.github.io/tcg-turn-buddy/en/privacy/).
+
+Game state stays in this browser. After a successful online load and worker installation, the core works offline. Photos stay local. Camera access needs HTTPS or localhost. OCR downloads its engine and language files on demand. The label dictionary translates the four Trainer types. Online card identification, full rules translation and AI are disabled.
+
+## Develop and test
+
+Install Node 24 with npm. Run from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local server on port 3000. The root opens setup or resumes a game. Public guides are at /en, /he, /es, /fr, /de and /pt-BR. Append /privacy for privacy information. Camera and wake lock require localhost or HTTPS. No credentials needed for play. Card search needs network access to TCGdex. Machine translation is opt-in on the server.
-
-## Validate
+Development opens at http://localhost:3000/ and uses root-relative navigation. Use a separate port for the production preview.
 
 ```sh
 npm run lint
@@ -22,8 +26,9 @@ npm test
 npm run build
 npx playwright install --with-deps chromium
 npm run test:e2e
+npm start
 ```
 
-Playwright launches the production server on 4173, using system Chromium on Linux when available outside CI. Screenshots go to test-results. Use npm start after building to run production on port 3000. Service workers are enabled in production. Use separate origins for development and production during testing.
+The browser suite starts its own static preview on port 4173. Stop a running preview before testing. Open http://localhost:4173/tcg-turn-buddy/ for manual testing after npm start. The output directory dist is the complete site. No environment variables or keys are required.
 
-[Specification](docs/SPECIFICATION.md) · [Rules](docs/GAME_RULES.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md) · [Validation and release blockers](docs/IMPLEMENTATION_STATUS.md)
+[Workflow](docs/SPECIFICATION.md) · [Rules](docs/GAME_RULES.md) · [Architecture](docs/ARCHITECTURE.md) · [Deployment and rollback](docs/DEPLOYMENT.md) · [Verification and limitations](docs/IMPLEMENTATION_STATUS.md)

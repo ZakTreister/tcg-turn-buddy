@@ -1,6 +1,6 @@
-# Architecture
+# Static architecture
 
-One npm package serves a React/TypeScript SPA and Express API. Vite provides development middleware and a production build. Server-rendered editorial pages share the six locale resources with the app. UI settings and rule mode live outside the game. Native dialogs, logical direction, system fonts and Lucide icons keep the core small.
+Vite builds React, TypeScript and six message sets. Node runs only during development, testing and builds. public-pages.js generates twelve localized HTML documents, a sitemap, robots file, license notices and same-origin OCR resources in ignored .static/. Vite copies these into dist alongside the app. Production uses /tcg-turn-buddy/ with physical directory indexes and canonical trailing slashes. Development uses /. Project robots.txt is informational because only the host root controls crawling. The game uses noindex.
 
 ## State
 
@@ -8,12 +8,12 @@ src/game.ts implements the serializable transition function. Callers provide the
 
 src/storage.ts validates the local envelope and frames with Zod. Version 0 settings acquire missing defaults. Corrupt saves start fresh with a warning. Storage exceptions fall back to memory. A previous-value check and storage event warn about other tabs. This is optimistic detection, not an atomic cross-tab lock. Use one active tab.
 
-## Network and privacy
+## Offline and privacy
 
-The production service worker precaches built assets and local messages. API responses, photos and OCR requests are outside its navigation fallback. New workers wait for clients to close. Settings can indicate a waiting update. Close all tabs after play to activate it. Keep old assets and compatible save readers during rollouts.
+Workbox scopes navigation fallback to the game root under the repository path. It precaches the shell, locale messages and guides. A new worker waits until older clients close. Finish play, close all tabs and reopen to update. Settings can indicate a waiting worker. Keep storage migrations compatible with older versions.
 
-Scanner.tsx dynamically loads Tesseract, worker, WASM and language data from the same server. A local canvas scales input to at most 1500 pixels on its longest edge. Upload selection accepts JPEG, PNG and WebP up to 10 MB. Camera preview uses a centered portrait crop. Only confirmed form fields and selected identifiers go to POST /api/cards. No photo endpoint exists.
+Tesseract runs locally with a same-origin worker, embedded WASM variants and six gzipped models. OCR resources are excluded from precaching. Selecting a file accepts JPEG, PNG or WebP up to 10 MB. The local canvas crops live video and scales to a maximum 1500-pixel edge. No photos or extracted text are sent or persisted. Errors leave manual label lookup and play available. Hosting requests can disclose normal network metadata to GitHub. Browser storage is shared across the origin. Avoid storing sensitive information.
 
-api.js validates JSON using Zod, requests TCGdex v2 cards or sets and limits candidate enrichment to six details. Selection fetches the exact identifier. Localized text requires matching set and collector number, illustrator, HP, rule structure and numbers. This conservative check can reject genuine localizations. Provider content is rendered as plain text. Fallback translation uses a configured LibreTranslate-compatible HTTPS endpoint and rejects changed number sequences. Card-specific explanations remain limited to category and action guidance.
+## Future providers
 
-SQLite stores card responses and translations for 24 hours. The key includes provider version, printing, language and a digest of source text, translator endpoint and model version for machine translations. Searches and images are never cached in SQLite. A single process coalesces in-flight requests. Daily usage is counted before translation to bound failed calls too. Request bodies are limited to 2 KiB and upstream JSON to 2 MB. Each upstream request times out after 6.5 seconds. No cross-origin permissions are granted.
+src/cards.ts provides printing lookup and translation interfaces with no active adapters. The local dictionary uses localized UI labels only. Before adding a provider, confirm CORS from the Pages origin, availability, terms, attribution, retention and permissions. Verify exact printing, numbering, costs and timing. Require explicit opt-in before sharing any search fields. Never send images or embed credentials in the client. Keyed services require a separately approved service with consent, minimization, budget controls and privacy review. No endpoint is called in this release.

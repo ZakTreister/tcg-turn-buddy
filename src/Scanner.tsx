@@ -1,25 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { langs, names, type T, type Prefs, type Key } from "./settings";
+import {
+  translate,
+  langs,
+  names,
+  type T,
+  type Prefs,
+  type Key,
+} from "./settings";
 import type { Worker } from "tesseract.js";
-import { Camera, Search } from "lucide-react";
-interface Brief {
-  id: string;
-  name: string;
-  localId: string;
-  category?: Card["category"];
-  set?: string;
-}
-interface Card {
-  hasAttack?: boolean;
-  hasAbility?: boolean;
-  id: string;
-  name: string;
-  type: string;
-  set: string;
-  category: "item" | "tool" | "support" | "stadium" | null;
-  original: string;
-  translation: null | { text: string; name?: string; machine: boolean };
-}
+import { Camera } from "lucide-react";
+import { categories, matchLabel } from "./cards";
 export default function Scanner({
   t,
   target,
@@ -36,8 +26,10 @@ export default function Scanner({
     [message, say] = useState<Key | null>(null);
   const [fields, set] = useState({ name: "", number: "", set: "" }),
     [source, language] = useState("en");
-  const [list, offer] = useState<Brief[]>([]),
-    [card, view] = useState<Card | null>(null);
+  const [raw, readText] = useState("");
+  const [label, choose] = useState("");
+  const category = matchLabel(label);
+  const localize = translate(target);
   function stop() {
     if (video.current) video.current.srcObject = null;
     stream.current?.getTracks().forEach((track) => track.stop());
@@ -85,8 +77,8 @@ export default function Scanner({
     }
   }
   function clear() {
-    offer([]);
-    view(null);
+    readText("");
+    choose("");
     say(null);
   }
   async function read(file?: File) {
@@ -124,7 +116,8 @@ export default function Scanner({
       if (pic instanceof ImageBitmap) pic.close();
       stop();
       const { createWorker } = await import("tesseract.js");
-      const local = location.origin + "/ocr";
+      const local = new URL(import.meta.env.BASE_URL + "ocr", location.origin)
+        .href;
       if (generation.current !== seq) return;
       const pending = createWorker(
         ["eng", "heb", "spa", "fra", "deu", "por"][
@@ -163,6 +156,9 @@ export default function Scanner({
           .slice(0, 80) || "";
       const number =
         data.text.match(/([a-z]*\d+[a-z]?)\s*\/\s*\d+/i)?.[1] || "";
+      if (seq !== generation.current) return;
+      readText(data.text.slice(0, 5000));
+      choose(data.text.split("\n").find((line) => matchLabel(line)) || "");
       set({ name, number, set: "" });
       if (data.confidence < 50 || !name) say("error");
     } catch {
@@ -176,43 +172,10 @@ export default function Scanner({
       }
     }
   }
-  async function search(id?: string) {
-    stop();
-    wait(true);
-    say(null);
-    view(null);
-    try {
-      const body = id
-        ? { id, target: target.slice(0, 2), source }
-        : {
-            source,
-            ...Object.fromEntries(
-              Object.entries(fields).filter(([, v]) => v.trim()),
-            ),
-          };
-      const r = await fetch("/api/cards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(22000),
-      });
-      if (!r.ok) throw Error();
-      const data = await r.json();
-      if (id) view(data);
-      else {
-        offer(data);
-        say(data.length ? "choose" : "none");
-      }
-    } catch {
-      say("unavailable");
-    } finally {
-      wait(false);
-    }
-  }
   return (
     <>
       <small>{t("notice")}</small>
-      <small>{t("searchHint")}</small>
+      <strong>{t("unavailable")}</strong>
       <label>
         {t("lang")}
         <select
@@ -255,77 +218,42 @@ export default function Scanner({
           }}
         />
       </label>
-      <form
-        className="stack"
-        onSubmit={(e) => {
-          e.preventDefault();
-          search();
-        }}
-      >
-        {(["name", "set", "number"] as const).map((k) => (
-          <label key={k}>
-            {t(k)}
-            <input
-              dir="auto"
-              maxLength={k === "name" ? 80 : 30}
-              value={fields[k]}
-              disabled={busy}
-              onChange={(e) => {
-                clear();
-                set({ ...fields, [k]: e.target.value });
-              }}
-            />
-          </label>
-        ))}
-        <button
-          className="primary"
-          disabled={busy || !Object.values(fields).some((x) => x.trim())}
-        >
-          <Search />
-          {t("search")}
-        </button>
-      </form>
       <div role="status">{busy ? t("loading") : message ? t(message) : ""}</div>
-      {card ? (
+      {raw && (
         <>
-          <h2>
-            <bdi>
-              {card.name} · {card.id}
-            </bdi>
-          </h2>
-          <small>TCGdex · {card.set}</small>
-          <span className={"badge " + card.category}>
-            {card.category && t(card.category)} <bdi>{card.type}</bdi>
-          </span>
-          <p dir="auto">{card.original || t("missingText")}</p>
-          {card.translation ? (
-            <>
-              <b>
-                {card.translation.machine ? t("machine") : "TCGdex · " + target}{" "}
-                {card.translation.name}
-              </b>
-              <p dir="auto">{card.translation.text}</p>
-            </>
-          ) : (
-            <strong>{t("missing")}</strong>
-          )}
-          <b>{t("meaning")}</b>
-          <p>{card.category ? t(("h" + card.category) as Key) : t("print")}</p>
-          {card.hasAttack && <p>{t("hattack")}</p>}
-          {card.hasAbility && <p>{t("hability")}</p>}
-          <button onClick={() => view(null)}>{t("choose")}</button>
+          <p dir="auto">{raw}</p>
+          {(["name", "number"] as const).map((k) => (
+            <label key={k}>
+              {t(k)}
+              <input
+                value={fields[k]}
+                dir="auto"
+                onChange={(e) => set({ ...fields, [k]: e.target.value })}
+              />
+            </label>
+          ))}
         </>
-      ) : (
-        list.map((c) => (
-          <button disabled={busy} key={c.id} onClick={() => search(c.id)}>
-            <bdi>
-              {c.name} · {c.set} {c.id} · #{c.localId}
-            </bdi>
-            {c.category && (
-              <span className={"badge " + c.category}>{t(c.category)}</span>
-            )}
+      )}
+      <label>
+        {t("searchHint")}
+        <input
+          dir="auto"
+          value={label}
+          onChange={(e) => choose(e.target.value)}
+        />
+      </label>
+      <div className="group" style={{ flexWrap: "wrap" }}>
+        {categories.map((k) => (
+          <button key={k} className={"badge " + k} onClick={() => choose(t(k))}>
+            {t(k)}
           </button>
-        ))
+        ))}
+      </div>
+      {category && (
+        <div aria-live="polite">
+          <bdi className={"badge " + category}>{localize(category)}</bdi>
+          <p>{t(("h" + category) as Key)}</p>
+        </div>
       )}
     </>
   );

@@ -1,12 +1,16 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "@playwright/test";
+const live = process.env.PAGES_LIVE === "1";
+const baseURL = live
+  ? "https://zaktreister.github.io/tcg-turn-buddy/"
+  : "http://localhost:4173/tcg-turn-buddy/";
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   workers: 2,
   timeout: 30000,
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL,
     launchOptions:
       process.env.CI || !existsSync("/usr/bin/chromium")
         ? {}
@@ -14,8 +18,10 @@ export default defineConfig({
     colorScheme: "dark",
     viewport: { width: 390, height: 844 },
   },
-  webServer: {
-    command: "PORT=4173 SITE_URL=http://localhost:4173 node server.js",
-    url: "http://localhost:4173/health",
-  },
+  webServer: live
+    ? undefined
+    : {
+        command: "npm start -- --port 4173 --strictPort",
+        url: baseURL,
+      },
 });
