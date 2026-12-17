@@ -2,7 +2,6 @@
   "name": "tcg-turn-buddy",
   "version": "1.0.0",
   "description": "Pokémon TCG turn assistant and card translator for beginners.",
-  "main": "index.js",
   "scripts": {
     "test": "vitest run src",
     "dev": "node server.js --dev",
@@ -18,7 +17,6 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
   "type": "module",
   "bugs": {
     "url": "https://github.com/ZakTreister/tcg-turn-buddy/issues"
@@ -53,5 +51,9 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -10,9 +10,16 @@ phase:z.enum(['setup','turn','wait','finished']),first:z.enum(['me','them']).nul
 flags:z.array(z.enum(steps)).max(6),me:num,them:num,
 counts:z.record(z.enum(moves),num),exceptions:z.array(z.enum(moves)).max(100),
 prize:num.max(6),boundary:z.enum(['before','waiting','after']),ended:z.enum(['attack','pass']).nullable()
-}).refine(s=>s.phase==='setup'||(s.first!==null&&(s.phase!=='turn'||s.turn===s.completed+1)))
+}).refine(s=>{
+if(new Set(s.flags).size!==s.flags.length||once.some(k=>s.counts[k]>1)||s.counts.attack||s.counts.pass)return false
+if(s.phase==='setup')return s.turn===0&&s.completed===0&&s.prize===6
+if(!s.first)return false
+if(s.phase==='wait')return s.turn===s.completed&&(s.turn>0||s.first==='them'&&s.boundary!=='before')
+return s.phase==='finished'||s.turn===s.completed+1
+})
 type Frame=z.infer<typeof frame>
-export const schema=z.object({version:z.literal(1),id:z.string().min(1),rev:num,updated:num.or(z.int().nonnegative()),now:frame,history:z.array(frame).max(50),prior:frame.nullable(),resume:frame.nullable()})
+export const schema=z.object({version:z.literal(1),id:z.string().min(1),rev:num,updated:z.int().nonnegative(),now:frame,history:z.array(frame).max(50),prior:frame.nullable(),resume:frame.nullable()}).refine(g=>
+(g.now.phase==='finished')===!!g.resume&&(!g.resume||g.resume.phase==='wait'||g.resume.phase==='turn')&&(!g.prior||g.prior.phase==='turn'&&g.prior.turn===g.now.turn))
 export type Game=z.infer<typeof schema>
 const empty=()=>Object.fromEntries(moves.map(k=>[k,0])) as Record<Move,number>
 export function fresh(id:string,time:number):Game{return {id,version:1,rev:0,updated:time,history:[],prior:null,resume:null,now:{phase:'setup',turn:0,completed:0,flags:[],first:null,me:0,them:0,counts:empty(),exceptions:[],prize:6,boundary:'waiting',ended:null}}}
@@ -59,7 +66,7 @@ s.phase='turn';s.turn=s.completed+1;s.ended=null;s.boundary='waiting';s.exceptio
 }else s.boundary=s.boundary==='before'?'waiting':'after'
 break
 case 'restore':if(s.phase!=='wait'||g.prior?.phase!=='turn')return g
-result.now=g.prior;result.prior=null;result.history=[];break
+result.now=g.prior;result.prior=null;result.history=g.history.filter(f=>f.phase==='turn').slice(0,-1);break
 case 'undo':{
 const last=g.history.at(-1)
 if(!last||last.phase!==s.phase)return g
