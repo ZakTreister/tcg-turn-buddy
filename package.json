@@ -9,7 +9,7 @@
     "start": "node server.js",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src server.js api.js",
+    "lint": "eslint src server.js api.js public-pages.js e2e",
     "test:e2e": "playwright test"
   },
   "repository": {
